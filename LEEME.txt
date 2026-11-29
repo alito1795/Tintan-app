@@ -1,0 +1,15 @@
+TIN TAN — versión instalable gratis (PWA)
+
+Incluye tarifas editables, registro de trabajos, modelos especiales, historial y exportación/importación JSON. Los datos se guardan localmente en el navegador/dispositivo.
+
+INSTALAR EN ANDROID SIN PAGAR (necesita HTTPS):
+1) Crea una cuenta gratis en GitHub si no tienes.
+2) Crea un repositorio nuevo, por ejemplo "tintan-app".
+3) Sube TODOS los archivos de esta carpeta al repositorio (index.html, manifest.json, sw.js y carpeta icons).
+4) En el repositorio: Settings > Pages. En "Build and deployment" elige "Deploy from a branch"; Branch: main; Folder: / (root); Save.
+5) Espera a que GitHub Pages publique la web y abre la URL que te proporciona en Chrome Android.
+6) En Chrome: menú ⋮ > "Instalar aplicación" o "Añadir a pantalla de inicio".
+
+La instalación PWA es gratis y se abre como app independiente, con soporte de caché offline tras la primera carga. No es una APK nativa.
+
+IMPORTANTE: los datos no se sincronizan entre móviles y ordenadores; exporta copias JSON periódicamente desde la sección "Copia de datos".
