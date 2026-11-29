@@ -38,4 +38,24 @@ function renderAll(){renderPrices();fillCategories();renderHistory();renderSpeci
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TinTan-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj.prices||!Array.isArray(obj.jobs))throw Error('Archivo no válido');data=obj;prices=data.prices;persist();alert('Copia importada correctamente')}catch(err){alert('No se pudo importar: formato inválido')}};r.readAsText(f)}
 function clearAll(){if(confirm('Esto borrará tarifas personalizadas, trabajos y modelos especiales. ¿Continuar?')){localStorage.removeItem('tintanData');data={prices:defaults,jobs:[],specials:[]};prices=defaults;persist()}}
-</script></body></html></script></body></html>
+renderAll();
+const manifest = {
+  name: "TIN TAN - Tintado de lunas",
+  short_name: "TIN TAN",
+  start_url: "./",
+  scope: "./",
+  display: "standalone",
+  background_color: "#f4f6f9",
+  theme_color: "#102b52",
+  icons: [
+    { src: new URL("tintan-192.png", location.href).href, sizes: "192x192", type: "image/png" },
+    { src: new URL("tintan-512.png", location.href).href, sizes: "512x512", type: "image/png" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+const link = document.createElement('link');
+link.rel = 'manifest';
+link.href = URL.createObjectURL(blob);
+document.head.appendChild(link);
+</script></body></html>
+
