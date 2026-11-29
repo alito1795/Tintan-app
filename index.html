@@ -38,5 +38,4 @@ function renderAll(){renderPrices();fillCategories();renderHistory();renderSpeci
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TinTan-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj.prices||!Array.isArray(obj.jobs))throw Error('Archivo no válido');data=obj;prices=data.prices;persist();alert('Copia importada correctamente')}catch(err){alert('No se pudo importar: formato inválido')}};r.readAsText(f)}
 function clearAll(){if(confirm('Esto borrará tarifas personalizadas, trabajos y modelos especiales. ¿Continuar?')){localStorage.removeItem('tintanData');data={prices:defaults,jobs:[],specials:[]};prices=defaults;persist()}}
-renderAll();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script></body></html></script></body></html>
